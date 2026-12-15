@@ -538,8 +538,6 @@
         radial-gradient(circle at 50% 25%, rgba(230, 190, 106, 0.14), transparent 65%),
         linear-gradient(180deg, #152119 0%, #090e0b 100%);
       border: 1px solid var(--border-subtle);
-      display: grid;
-      place-items: center;
     }
 
     .portrait-frame img {
@@ -547,29 +545,6 @@
       height: 100%;
       object-fit: cover;
       display: block;
-    }
-
-    .portrait-fallback {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 1rem;
-      color: var(--text-muted);
-      font-size: 0.78rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      pointer-events: none;
-    }
-
-    .portrait-fallback strong {
-      font-family: "Cinzel", serif;
-      font-size: 0.9rem;
-      color: var(--gold-bright);
-      margin-bottom: 0.35rem;
     }
 
     .portrait-label {
@@ -963,12 +938,7 @@
                 <img
                   src="day-portrait.png"
                   alt="Day Character Portrait — Blood Moon Exile"
-                  onerror="this.style.display='none'"
                 />
-                <div class="portrait-fallback">
-                  <strong>Day Portrait</strong>
-                  <span>Upload day-portrait.png</span>
-                </div>
               </div>
               <div class="portrait-label">Day Bearer // 750 S.C.</div>
             </aside>
@@ -1006,12 +976,7 @@
                 <img
                   src="night-portrait.png"
                   alt="Night Character Portrait — Blade of the Rising Sun"
-                  onerror="this.style.display='none'"
                 />
-                <div class="portrait-fallback">
-                  <strong>Night Portrait</strong>
-                  <span>Upload night-portrait.png</span>
-                </div>
               </div>
               <div class="portrait-label">Night Bearer // 550 S.C.</div>
             </aside>
