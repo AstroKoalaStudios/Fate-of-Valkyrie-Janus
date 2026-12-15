@@ -44,7 +44,7 @@
       font-family: "Inter", system-ui, -apple-system, sans-serif;
       background-color: var(--bg-void);
       color: var(--text-main);
-      line-height: 1.65;
+      line-height: 1.7;
       overflow-x: hidden;
     }
 
@@ -64,6 +64,7 @@
       text-transform: uppercase;
     }
 
+    /* Sticky Navigation Bar */
     .navbar {
       position: fixed;
       top: 0;
@@ -74,11 +75,10 @@
       justify-content: space-between;
       align-items: center;
       padding: 1rem clamp(1.5rem, 5vw, 4rem);
-      background: rgba(7, 11, 8, 0.72);
+      background: rgba(7, 11, 8, 0.78);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid rgba(230, 190, 106, 0.14);
-      transition: background var(--transition);
     }
 
     .nav-brand {
@@ -100,14 +100,14 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 2.25rem;
+      gap: 1.75rem;
       list-style: none;
     }
 
     .nav-links a {
       text-decoration: none;
       color: var(--text-muted);
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       font-weight: 600;
       letter-spacing: 0.14em;
       text-transform: uppercase;
@@ -137,6 +137,7 @@
       box-shadow: 0 0 20px rgba(230, 190, 106, 0.4);
     }
 
+    /* Full-Screen Cinematic Hero */
     .hero {
       position: relative;
       min-height: 100svh;
@@ -148,7 +149,7 @@
       padding: 7rem 1.5rem 4rem;
       overflow: hidden;
       background:
-        linear-gradient(180deg, rgba(7, 11, 8, 0.65) 0%, rgba(7, 11, 8, 0.4) 45%, var(--bg-void) 100%),
+        linear-gradient(180deg, rgba(7, 11, 8, 0.68) 0%, rgba(7, 11, 8, 0.45) 45%, var(--bg-void) 100%),
         radial-gradient(circle at 50% 40%, rgba(50, 115, 69, 0.25), transparent 65%),
         url("screenshot1.png") center/cover no-repeat;
     }
@@ -173,7 +174,7 @@
     .hero-content {
       position: relative;
       z-index: 3;
-      max-width: 840px;
+      max-width: 860px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -204,17 +205,17 @@
     .hero-logo {
       width: min(580px, 90vw);
       height: auto;
-      max-height: 44vh;
+      max-height: 42vh;
       object-fit: contain;
       filter: drop-shadow(0 18px 40px rgba(0, 0, 0, 0.85));
     }
 
     .hero-tagline {
-      max-width: 56ch;
+      max-width: 62ch;
       color: #dce3dd;
-      font-size: clamp(1.05rem, 1.5vw, 1.22rem);
+      font-size: clamp(1rem, 1.45vw, 1.18rem);
       font-weight: 400;
-      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
     }
 
     .hero-actions {
@@ -226,14 +227,12 @@
     }
 
     .btn-primary {
-      position: relative;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.75rem;
-      padding: 1.05rem 2.5rem;
+      padding: 1.05rem 2.4rem;
       font-family: "Cinzel", serif;
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 800;
       letter-spacing: 0.12em;
       text-transform: uppercase;
@@ -255,15 +254,15 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 1.05rem 2.2rem;
+      padding: 1.05rem 2.1rem;
       font-family: "Cinzel", serif;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 700;
       letter-spacing: 0.12em;
       text-transform: uppercase;
       text-decoration: none;
       color: var(--gold-bright);
-      background: rgba(17, 26, 20, 0.7);
+      background: rgba(17, 26, 20, 0.72);
       border: 1px solid var(--border-glow);
       backdrop-filter: blur(8px);
       transition: background var(--transition), transform var(--transition);
@@ -275,8 +274,10 @@
     }
 
     .platform-strip {
-      margin-top: 1.5rem;
+      margin-top: 1.25rem;
       display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
       align-items: center;
       gap: 1.5rem;
       font-size: 0.75rem;
@@ -291,15 +292,16 @@
       font-size: 0.65rem;
     }
 
+    /* Section Containers & Headers */
     section.content-section {
       max-width: 1240px;
       margin: 0 auto;
-      padding: clamp(4.5rem, 9vw, 7.5rem) 1.5rem;
+      padding: clamp(4.5rem, 8.5vw, 7rem) 1.5rem;
     }
 
     .section-header {
       text-align: center;
-      margin-bottom: 3.5rem;
+      margin-bottom: 3.25rem;
     }
 
     .section-kicker {
@@ -313,7 +315,7 @@
     }
 
     .section-header h2 {
-      font-size: clamp(1.8rem, 3.6vw, 2.75rem);
+      font-size: clamp(1.75rem, 3.5vw, 2.65rem);
       font-weight: 800;
       color: var(--gold-bright);
       text-shadow: 0 4px 20px rgba(230, 190, 106, 0.15);
@@ -349,11 +351,12 @@
 
     .section-header p {
       color: var(--text-muted);
-      max-width: 56ch;
+      max-width: 62ch;
       margin: 0 auto;
-      font-size: 1.05rem;
+      font-size: 1.02rem;
     }
 
+    /* World Lore Cards (Ilythraxis) */
     .pillars-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -362,7 +365,7 @@
 
     .pillar-card {
       position: relative;
-      background: linear-gradient(180deg, rgba(21, 33, 25, 0.9) 0%, rgba(11, 17, 13, 0.95) 100%);
+      background: linear-gradient(180deg, rgba(21, 33, 25, 0.92) 0%, rgba(11, 17, 13, 0.96) 100%);
       border: 1px solid var(--border-subtle);
       padding: 2.25rem 1.85rem;
       transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
@@ -392,7 +395,7 @@
 
     .pillar-num {
       font-family: "Cinzel", serif;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 700;
       letter-spacing: 0.2em;
       color: var(--gold-bright);
@@ -401,16 +404,147 @@
     }
 
     .pillar-card h3 {
-      font-size: 1.25rem;
+      font-size: 1.18rem;
       color: var(--text-main);
       margin-bottom: 0.85rem;
     }
 
     .pillar-card p {
       color: var(--text-muted);
-      font-size: 0.95rem;
+      font-size: 0.94rem;
     }
 
+    /* Trailer Section */
+    .trailer-panel {
+      background: linear-gradient(180deg, rgba(17, 26, 20, 0.95) 0%, rgba(8, 13, 9, 0.98) 100%);
+      border: 1px solid var(--border-glow);
+      padding: clamp(1.25rem, 3vw, 2rem);
+      box-shadow: 0 25px 65px rgba(0, 0, 0, 0.7);
+    }
+
+    .trailer-frame {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      width: 100%;
+      background: #050806;
+      border: 1px solid var(--border-subtle);
+      overflow: hidden;
+    }
+
+    .trailer-frame video,
+    .trailer-frame iframe {
+      width: 100%;
+      height: 100%;
+      display: block;
+      border: 0;
+    }
+
+    .trailer-caption {
+      margin-top: 1.15rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .trailer-caption strong {
+      color: var(--gold-light);
+      font-family: "Cinzel", serif;
+      letter-spacing: 0.08em;
+    }
+
+    /* Character Lore Tabs */
+    .lore-tabs-wrap {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .lore-tablist {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .lore-tab-btn {
+      padding: 1.1rem 1.5rem;
+      background: rgba(17, 26, 20, 0.75);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      font-family: "Cinzel", serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .lore-tab-btn:hover {
+      border-color: var(--border-glow);
+      color: var(--text-main);
+    }
+
+    .lore-tab-btn[aria-selected="true"] {
+      background: linear-gradient(135deg, rgba(250, 225, 168, 0.18), rgba(230, 190, 106, 0.08));
+      border-color: var(--gold-bright);
+      color: var(--gold-light);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .lore-tabpanel {
+      display: none;
+      background:
+        radial-gradient(circle at top right, rgba(230, 190, 106, 0.1), transparent 55%),
+        linear-gradient(165deg, rgba(21, 33, 25, 0.95), rgba(10, 16, 12, 0.98));
+      border: 1px solid var(--border-glow);
+      padding: clamp(2rem, 5vw, 3.25rem);
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.65);
+    }
+
+    .lore-tabpanel.active {
+      display: block;
+      animation: tabFadeIn 320ms ease;
+    }
+
+    @keyframes tabFadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .lore-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.5rem;
+      padding-bottom: 1.25rem;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--gold-bright);
+    }
+
+    .lore-tabpanel h3 {
+      font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+      color: var(--gold-light);
+      margin-bottom: 1rem;
+    }
+
+    .lore-tabpanel p {
+      color: var(--text-main);
+      font-size: 1rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .lore-tabpanel p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Media Gallery */
     .gallery-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -479,6 +613,7 @@
       font-weight: 700;
     }
 
+    /* Fullscreen Lightbox Modal */
     .lightbox {
       position: fixed;
       inset: 0;
@@ -514,6 +649,7 @@
       cursor: pointer;
     }
 
+    /* itch.io Storefront Panel */
     .store-panel {
       position: relative;
       background:
@@ -533,7 +669,7 @@
 
     .store-panel p {
       color: var(--text-muted);
-      max-width: 52ch;
+      max-width: 54ch;
       margin: 0 auto 2.25rem;
     }
 
@@ -583,12 +719,14 @@
       font-size: 0.85rem;
     }
 
-    @media (max-width: 920px) {
+    @media (max-width: 960px) {
       .pillars-grid,
-      .gallery-grid {
+      .gallery-grid,
+      .lore-tablist {
         grid-template-columns: 1fr;
-        max-width: 620px;
-        margin: 0 auto;
+        max-width: 640px;
+        margin-left: auto;
+        margin-right: auto;
       }
 
       .nav-links {
@@ -599,10 +737,13 @@
 </head>
 <body>
 
+  <!-- Top Navigation -->
   <nav class="navbar">
     <a href="#" class="nav-brand">ASTROKOALA<span>STUDIOS</span></a>
     <ul class="nav-links">
-      <li><a href="#pillars">The Realm</a></li>
+      <li><a href="#world">Ilythraxis</a></li>
+      <li><a href="#trailer">Trailer</a></li>
+      <li><a href="#characters">Chronicles</a></li>
       <li><a href="#media">Media</a></li>
       <li><a href="#acquire">Get the Game</a></li>
     </ul>
@@ -616,6 +757,7 @@
     </a>
   </nav>
 
+  <!-- Hero Showcase -->
   <header class="hero">
     <canvas id="ember-canvas"></canvas>
     <div class="hero-frame"></div>
@@ -624,7 +766,7 @@
       <span class="hero-eyebrow">AstroKoalaStudios Presents</span>
       <img src="logo.png" alt="Fate of Valkyrie: Janus Official Logo" class="hero-logo" />
       <p class="hero-tagline">
-        Step into a stylized medieval realm of ancient oaths, twin destinies, and perilous ruins. Forge your path through a fractured kingdom where every choice echoes across two worlds.
+        Born from the rise of the spice empire Ilythraxis in 450 S.C., two souls bound to the blade Janus walk opposite paths—one exiled under a Blood Moon, the other forged in rain and shadow.
       </p>
 
       <div class="hero-actions">
@@ -636,53 +778,161 @@
         >
           Play on itch.io
         </a>
-        <a href="#media" class="btn-secondary">Explore Media</a>
+        <a href="#trailer" class="btn-secondary">Watch Trailer</a>
       </div>
 
       <div class="platform-strip">
         <span>Built in Unity</span>
-        <span>Action RPG</span>
+        <span>Ilythraxis Lore</span>
         <span>Available on itch.io</span>
       </div>
     </div>
   </header>
 
   <main>
-    <section id="pillars" class="content-section reveal">
+    <!-- Pre-Game World Lore (Ilythraxis) -->
+    <section id="world" class="content-section reveal">
       <div class="section-header">
-        <span class="section-kicker">Chronicles of Janus</span>
-        <h2>A Kingdom Divided by Fate</h2>
+        <span class="section-kicker">Pre-Game Lore // The Empire</span>
+        <h2>Ilythraxis &amp; The Spice Trade</h2>
         <div class="ornate-divider"><span></span></div>
-        <p>Uncover forgotten relics, master deliberate combat, and decide the legacy of the Valkyrie.</p>
+        <p>Founded in 450 S.C. (Sun Cycles), Ilythraxis rose to dominance through Aroma Sanans—a spice that quickened plant growth, healed any wound, and granted strength in battle.</p>
       </div>
 
       <div class="pillars-grid">
         <article class="pillar-card">
-          <span class="pillar-num">I // THE WORLD</span>
-          <h3>Ancient &amp; Stylized Lands</h3>
-          <p>Traverse overgrown sanctuaries, weathered citadels, and shadowy ruins crafted with atmospheric lighting and rich environmental storytelling.</p>
+          <span class="pillar-num">I // THE BETRAYAL</span>
+          <h3>Aroma Sanans &amp; Condimentum Mortis</h3>
+          <p>Ilythraxis traded across all nations until its ministers enacted a sinister plot: swapping Aroma Sanans for Condimentum Mortis, a deadly spice that kills everything it touches. Devastated by the betrayal, the rival nations were swiftly conquered.</p>
         </article>
 
         <article class="pillar-card">
-          <span class="pillar-num">II // THE COMBAT</span>
-          <h3>Oaths Forged in Steel</h3>
-          <p>Engage perilous guardians and cursed foes in responsive, high-stakes encounters where timing, positioning, and resolve determine survival.</p>
+          <span class="pillar-num">II // IRON DOMINION</span>
+          <h3>Agmen Ferriviae &amp; Reshaped Lands</h3>
+          <p>With vast wealth and conquered territories, the Ilytharians invested heavily in technology—building a massive steel ship and the moving gargantuan Agmen Ferriviae to enforce exploitation and penal colonies worldwide, even reshaping continents into squares and triangles to display their might.</p>
         </article>
 
         <article class="pillar-card">
-          <span class="pillar-num">III // THE DUALITY</span>
-          <h3>Twin Destinies</h3>
-          <p>Confront the mystery of Janus—looking back at a fallen age while shaping the dawn of whatever rises from its ashes.</p>
+          <span class="pillar-num">III // THE BLIGHT</span>
+          <h3>A Empire Strained</h3>
+          <p>Even an empire of steel and spice faces reckoning: a blight struck Aroma Sanans, forcing Ilythraxis to divert its resources toward fighting the contagion as old secrets and bound blades stir.</p>
         </article>
       </div>
     </section>
 
+    <!-- Trailer Section -->
+    <section id="trailer" class="content-section reveal">
+      <div class="section-header">
+        <span class="section-kicker">Official Reveal</span>
+        <h2>Game Trailer</h2>
+        <div class="ornate-divider"><span></span></div>
+        <p>Witness the world of Ilythraxis, the relics of the past, and the twin paths tied to Janus.</p>
+      </div>
+
+      <div class="trailer-panel">
+        <div class="trailer-frame">
+          <video controls preload="metadata" poster="screenshot1.png">
+            <source src="trailer.mp4" type="video/mp4" />
+            Your browser does not support the video tag. Upload <code>trailer.mp4</code> to your repository or replace this player with a YouTube embed.
+          </video>
+        </div>
+        <div class="trailer-caption">
+          <strong>Fate of Valkyrie: Janus — Gameplay &amp; Story Showcase</strong>
+          <span>Tip: Add <code>trailer.mp4</code> to your repo root or paste a YouTube embed link.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Character Lore Tabs (Day Character & Night Character) -->
+    <section id="characters" class="content-section reveal">
+      <div class="section-header">
+        <span class="section-kicker">Pre-Game Lore // Twin Destinies</span>
+        <h2>Bearers of Janus</h2>
+        <div class="ornate-divider"><span></span></div>
+        <p>Select a character chronicle to read how each bearer came to be tied to the sword Janus.</p>
+      </div>
+
+      <div class="lore-tabs-wrap">
+        <div class="lore-tablist" role="tablist" aria-label="Character Lore Tabs">
+          <button
+            id="tab-day"
+            class="lore-tab-btn"
+            role="tab"
+            aria-selected="true"
+            aria-controls="panel-day"
+            onclick="switchLoreTab('day')"
+          >
+            Day Character // Blood Moon Exile
+          </button>
+          <button
+            id="tab-night"
+            class="lore-tab-btn"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panel-night"
+            onclick="switchLoreTab('night')"
+          >
+            Night Character // Blade of the Rising Sun
+          </button>
+        </div>
+
+        <!-- Day Character Lore -->
+        <div
+          id="panel-day"
+          class="lore-tabpanel active"
+          role="tabpanel"
+          aria-labelledby="tab-day"
+        >
+          <div class="lore-meta-bar">
+            <span>Born: 750 S.C. (Blood Moon)</span>
+            <span>Origins: Urbs Regum &amp; Arx Castle</span>
+            <span>Fate: Exiled to Talrune</span>
+          </div>
+          <h3>The Minister's Child &amp; The Fallen Princess</h3>
+          <p>
+            Born in Ilythraxis in 750 S.C. on the night of the Blood Moon, you grew up in Urbs Regum as the child of a queen's handmaiden and one of the kingdom's ministers. Surrounded by plenty and playing alongside the children of ministers and maidens, you learned diplomacy from your father while largely ignoring your mother's lessons in the art of childbearing. At age ten, your father became chief minister and moved your family into Arx Castle.
+          </p>
+          <p>
+            Two years later, on a cold and windy night, you walked the princess back to her room while talking about the new birthday sword your father had given you—named Janus—and the new dress her father had gifted her. After saying goodnight to the princess and your parents, you went to sleep, only to wake to the queen's screams: the princess had been poisoned during the night with Condimentum Mortis.
+          </p>
+          <p>
+            Because you were the last person to see her alive—and as mounting evidence swayed the queen—you became the sole suspect and were convicted of murder. Sentenced to death, you were spared execution only after your father pleaded with the king for exile to Talrune instead. Before boarding the ship, your father revealed a secret: Janus was no ordinary sword, for long ago a warrior princess had bound her soul to it in pursuit of immortality.
+          </p>
+        </div>
+
+        <!-- Night Character Lore -->
+        <div
+          id="panel-night"
+          class="lore-tabpanel"
+          role="tabpanel"
+          aria-labelledby="tab-night"
+        >
+          <div class="lore-meta-bar">
+            <span>Born: 550 S.C. (Rising Sun)</span>
+            <span>Origins: Streets of Urbs Maritima</span>
+            <span>Fate: Bound to Janus Until Revenge</span>
+          </div>
+          <h3>The Orphan of Urbs Maritima &amp; The Malfunctioned Hex</h3>
+          <p>
+            Born in Ilythraxis in 550 S.C. on the morning of the rising sun, you were the child of a fallen kingdom's queen and a father who died in battle months before your birth. Raised in the rain-soaked streets of Urbs Maritima, you begged for food, sought shelter wherever you could, and learned to fight and steal through street brawls. At age ten, the king took your mother and executed her, leaving you an orphan.
+          </p>
+          <p>
+            When you turned seventeen and the king's search turned toward you, you refused to go down quietly—fighting off your pursuers and fleeing into the wilderness with Janus, a sword you had forged with your scarce money. For two years you survived by stealing from passing merchants and hiding from patrols, until your luck broke when you stole a traveler's spell book that taught you to summon storms and heal any wound.
+          </p>
+          <p>
+            The book's owner—a witch—tracked you down using a hidden hex on the tome, sending his apprentice with guards to capture and bind you. In a desperate bid for immortality, you cast a hex to bind your soul to Janus, but the spell malfunctioned: your soul became permanently bound to the blade until you take revenge on the king, with a final stipulation that you can only come out at night.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Media Gallery -->
     <section id="media" class="content-section reveal">
       <div class="section-header">
         <span class="section-kicker">In-Engine Capture</span>
         <h2>Realm Glimpses</h2>
         <div class="ornate-divider"><span></span></div>
-        <p>Click any frame to inspect high-resolution environments and encounters captured directly in Unity.</p>
+        <p>Click any frame to inspect environments and encounters captured in Unity.</p>
       </div>
 
       <div class="gallery-grid">
@@ -718,6 +968,7 @@
       </div>
     </section>
 
+    <!-- itch.io Storefront Embed -->
     <section id="acquire" class="content-section reveal">
       <div class="store-panel">
         <span class="section-kicker">Official Release</span>
@@ -736,6 +987,7 @@
     </section>
   </main>
 
+  <!-- Fullscreen Image Lightbox -->
   <div class="lightbox" id="lightbox" onclick="closeLightbox()">
     <button class="lightbox-close" onclick="closeLightbox()">Close [ESC]</button>
     <img id="lightbox-img" src="" alt="Expanded game screenshot" />
@@ -747,6 +999,16 @@
   </footer>
 
   <script>
+    // 1. Character Lore Tabs
+    function switchLoreTab(character) {
+      const isDay = character === "day";
+      document.getElementById("tab-day").setAttribute("aria-selected", isDay ? "true" : "false");
+      document.getElementById("tab-night").setAttribute("aria-selected", !isDay ? "true" : "false");
+      document.getElementById("panel-day").classList.toggle("active", isDay);
+      document.getElementById("panel-night").classList.toggle("active", !isDay);
+    }
+
+    // 2. Lightbox Controls
     const lightbox = document.getElementById("lightbox");
     const lightboxImg = document.getElementById("lightbox-img");
 
@@ -763,6 +1025,7 @@
       if (e.key === "Escape") closeLightbox();
     });
 
+    // 3. Scroll Reveal Observer
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
@@ -773,6 +1036,7 @@
 
     document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
 
+    // 4. Subtle Floating Golden Embers in Hero
     const canvas = document.getElementById("ember-canvas");
     const ctx = canvas.getContext("2d");
     let particles = [];
