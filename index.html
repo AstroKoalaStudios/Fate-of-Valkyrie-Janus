@@ -36,6 +36,7 @@
 
     html {
       scroll-behavior: smooth;
+      scroll-padding-top: 5.5rem;
       background-color: var(--bg-void);
     }
 
@@ -47,7 +48,6 @@
       overflow-x: hidden;
     }
 
-    /* Subtle Film Grain Overlay for AAA Atmosphere */
     body::after {
       content: "";
       position: fixed;
@@ -64,7 +64,6 @@
       text-transform: uppercase;
     }
 
-    /* Sticky AAA Navigation Bar */
     .navbar {
       position: fixed;
       top: 0;
@@ -138,7 +137,6 @@
       box-shadow: 0 0 20px rgba(230, 190, 106, 0.4);
     }
 
-    /* Full-Screen Cinematic Hero */
     .hero {
       position: relative;
       min-height: 100svh;
@@ -149,14 +147,12 @@
       text-align: center;
       padding: 7rem 1.5rem 4rem;
       overflow: hidden;
-      /* Uses screenshot1 as an atmospheric dark backdrop behind the logo */
       background:
         linear-gradient(180deg, rgba(7, 11, 8, 0.65) 0%, rgba(7, 11, 8, 0.4) 45%, var(--bg-void) 100%),
         radial-gradient(circle at 50% 40%, rgba(50, 115, 69, 0.25), transparent 65%),
         url("screenshot1.png") center/cover no-repeat;
     }
 
-    /* Decorative Corner Frame */
     .hero-frame {
       position: absolute;
       inset: 5.25rem 1.5rem 1.5rem;
@@ -165,7 +161,6 @@
       z-index: 2;
     }
 
-    /* Floating Golden Embers Canvas */
     #ember-canvas {
       position: absolute;
       inset: 0;
@@ -230,7 +225,6 @@
       margin-top: 0.5rem;
     }
 
-    /* AAA Chamfered / Beveled Primary Button */
     .btn-primary {
       position: relative;
       display: inline-flex;
@@ -297,7 +291,6 @@
       font-size: 0.65rem;
     }
 
-    /* Section Containers & Headers */
     section.content-section {
       max-width: 1240px;
       margin: 0 auto;
@@ -361,7 +354,6 @@
       font-size: 1.05rem;
     }
 
-    /* Key Pillars / Features Grid */
     .pillars-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -419,7 +411,6 @@
       font-size: 0.95rem;
     }
 
-    /* Media Gallery */
     .gallery-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -488,7 +479,6 @@
       font-weight: 700;
     }
 
-    /* Fullscreen Lightbox Modal */
     .lightbox {
       position: fixed;
       inset: 0;
@@ -524,7 +514,6 @@
       cursor: pointer;
     }
 
-    /* itch.io Storefront Panel */
     .store-panel {
       position: relative;
       background:
@@ -561,19 +550,18 @@
       box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
     }
 
-    /* Scroll Reveal Utility */
     .reveal {
       opacity: 0;
       transform: translateY(28px);
       transition: opacity 700ms ease, transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .reveal.visible {
+    .reveal.visible,
+    .reveal:target {
       opacity: 1;
       transform: translateY(0);
     }
 
-    /* AAA Studio Footer */
     footer {
       border-top: 1px solid rgba(230, 190, 106, 0.16);
       background: #050806;
@@ -611,7 +599,6 @@
 </head>
 <body>
 
-  <!-- Top Navigation -->
   <nav class="navbar">
     <a href="#" class="nav-brand">ASTROKOALA<span>STUDIOS</span></a>
     <ul class="nav-links">
@@ -629,10 +616,202 @@
     </a>
   </nav>
 
-  <!-- Hero Showcase -->
   <header class="hero">
     <canvas id="ember-canvas"></canvas>
     <div class="hero-frame"></div>
 
     <div class="hero-content">
       <span class="hero-eyebrow">AstroKoalaStudios Presents</span>
+      <img src="logo.png" alt="Fate of Valkyrie: Janus Official Logo" class="hero-logo" />
+      <p class="hero-tagline">
+        Step into a stylized medieval realm of ancient oaths, twin destinies, and perilous ruins. Forge your path through a fractured kingdom where every choice echoes across two worlds.
+      </p>
+
+      <div class="hero-actions">
+        <a
+          href="https://astrokoalastudios.itch.io/fate-of-valkyrie-lost-kingdom"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-primary"
+        >
+          Play on itch.io
+        </a>
+        <a href="#media" class="btn-secondary">Explore Media</a>
+      </div>
+
+      <div class="platform-strip">
+        <span>Built in Unity</span>
+        <span>Action RPG</span>
+        <span>Available on itch.io</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="pillars" class="content-section reveal">
+      <div class="section-header">
+        <span class="section-kicker">Chronicles of Janus</span>
+        <h2>A Kingdom Divided by Fate</h2>
+        <div class="ornate-divider"><span></span></div>
+        <p>Uncover forgotten relics, master deliberate combat, and decide the legacy of the Valkyrie.</p>
+      </div>
+
+      <div class="pillars-grid">
+        <article class="pillar-card">
+          <span class="pillar-num">I // THE WORLD</span>
+          <h3>Ancient &amp; Stylized Lands</h3>
+          <p>Traverse overgrown sanctuaries, weathered citadels, and shadowy ruins crafted with atmospheric lighting and rich environmental storytelling.</p>
+        </article>
+
+        <article class="pillar-card">
+          <span class="pillar-num">II // THE COMBAT</span>
+          <h3>Oaths Forged in Steel</h3>
+          <p>Engage perilous guardians and cursed foes in responsive, high-stakes encounters where timing, positioning, and resolve determine survival.</p>
+        </article>
+
+        <article class="pillar-card">
+          <span class="pillar-num">III // THE DUALITY</span>
+          <h3>Twin Destinies</h3>
+          <p>Confront the mystery of Janus—looking back at a fallen age while shaping the dawn of whatever rises from its ashes.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="media" class="content-section reveal">
+      <div class="section-header">
+        <span class="section-kicker">In-Engine Capture</span>
+        <h2>Realm Glimpses</h2>
+        <div class="ornate-divider"><span></span></div>
+        <p>Click any frame to inspect high-resolution environments and encounters captured directly in Unity.</p>
+      </div>
+
+      <div class="gallery-grid">
+        <article class="shot-card" onclick="openLightbox('screenshot1.png')">
+          <div class="shot-frame">
+            <img src="screenshot1.png" alt="Fate of Valkyrie: Janus World & Atmosphere" loading="lazy" />
+            <div class="shot-overlay">
+              <span class="shot-title">I. World &amp; Atmosphere</span>
+              <span class="shot-expand">Expand</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="shot-card" onclick="openLightbox('screenshot2.png')">
+          <div class="shot-frame">
+            <img src="screenshot2.png" alt="Fate of Valkyrie: Janus Encounters & Action" loading="lazy" />
+            <div class="shot-overlay">
+              <span class="shot-title">II. Encounters &amp; Action</span>
+              <span class="shot-expand">Expand</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="shot-card" onclick="openLightbox('screenshot3.png')">
+          <div class="shot-frame">
+            <img src="screenshot3.png" alt="Fate of Valkyrie: Janus Forgotten Lands" loading="lazy" />
+            <div class="shot-overlay">
+              <span class="shot-title">III. Forgotten Lands</span>
+              <span class="shot-expand">Expand</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="acquire" class="content-section reveal">
+      <div class="store-panel">
+        <span class="section-kicker">Official Release</span>
+        <h2>Enter the Realm Today</h2>
+        <p>Download the latest build, share your feedback, and follow ongoing updates directly on itch.io.</p>
+        <div class="widget-frame-wrap">
+          <iframe
+            frameborder="0"
+            src="https://itch.io/embed/5290226?bg_color=152119&amp;fg_color=f4f1ea&amp;link_color=e6be6a&amp;border_color=327345"
+            width="552"
+            height="167"
+            title="The Fate of Valkyrie: Janus by AstroKoalaStudios on itch.io"
+          ><a href="https://astrokoalastudios.itch.io/fate-of-valkyrie-lost-kingdom">The Fate of Valkyrie: Janus by AstroKoalaStudios</a></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <button class="lightbox-close" onclick="closeLightbox()">Close [ESC]</button>
+    <img id="lightbox-img" src="" alt="Expanded game screenshot" />
+  </div>
+
+  <footer>
+    <div class="studio-mark">ASTROKOALASTUDIOS</div>
+    <p class="footer-meta">&copy; 2026 AstroKoalaStudios. Fate of Valkyrie: Janus. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightbox-img");
+
+    function openLightbox(src) {
+      lightboxImg.src = src;
+      lightbox.classList.add("active");
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove("active");
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeLightbox();
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+
+    const canvas = document.getElementById("ember-canvas");
+    const ctx = canvas.getContext("2d");
+    let particles = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    for (let i = 0; i < 42; i++) {
+      particles.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 2.2 + 0.6,
+        vy: -(Math.random() * 0.45 + 0.15),
+        vx: (Math.random() - 0.5) * 0.3,
+        alpha: Math.random() * 0.6 + 0.2
+      });
+    }
+
+    function animateEmbers() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach((p) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.y < 0) {
+          p.y = canvas.height;
+          p.x = Math.random() * canvas.width;
+        }
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(230, 190, 106, ${p.alpha})`;
+        ctx.fill();
+      });
+      requestAnimationFrame(animateEmbers);
+    }
+    animateEmbers();
+  </script>
+</body>
+</html>
