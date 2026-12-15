@@ -458,7 +458,7 @@
 
     /* Character Lore Tabs */
     .lore-tabs-wrap {
-      max-width: 980px;
+      max-width: 1040px;
       margin: 0 auto;
     }
 
@@ -501,7 +501,7 @@
         radial-gradient(circle at top right, rgba(230, 190, 106, 0.1), transparent 55%),
         linear-gradient(165deg, rgba(21, 33, 25, 0.95), rgba(10, 16, 12, 0.98));
       border: 1px solid var(--border-glow);
-      padding: clamp(2rem, 5vw, 3.25rem);
+      padding: clamp(2rem, 4.5vw, 3rem);
       box-shadow: 0 22px 55px rgba(0, 0, 0, 0.65);
     }
 
@@ -513,6 +513,74 @@
     @keyframes tabFadeIn {
       from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
+    }
+
+    .character-layout {
+      display: grid;
+      grid-template-columns: minmax(220px, 280px) minmax(0, 1fr);
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .portrait-card {
+      background: #090e0b;
+      border: 1px solid var(--border-glow);
+      padding: 0.65rem;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.65);
+    }
+
+    .portrait-frame {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      width: 100%;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 25%, rgba(230, 190, 106, 0.14), transparent 65%),
+        linear-gradient(180deg, #152119 0%, #090e0b 100%);
+      border: 1px solid var(--border-subtle);
+      display: grid;
+      place-items: center;
+    }
+
+    .portrait-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .portrait-fallback {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1rem;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      pointer-events: none;
+    }
+
+    .portrait-fallback strong {
+      font-family: "Cinzel", serif;
+      font-size: 0.9rem;
+      color: var(--gold-bright);
+      margin-bottom: 0.35rem;
+    }
+
+    .portrait-label {
+      margin-top: 0.65rem;
+      text-align: center;
+      font-family: "Cinzel", serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-light);
     }
 
     .lore-meta-bar {
@@ -722,11 +790,17 @@
     @media (max-width: 960px) {
       .pillars-grid,
       .gallery-grid,
-      .lore-tablist {
+      .lore-tablist,
+      .character-layout {
         grid-template-columns: 1fr;
         max-width: 640px;
         margin-left: auto;
         margin-right: auto;
+      }
+
+      .portrait-card {
+        max-width: 280px;
+        margin: 0 auto;
       }
 
       .nav-links {
@@ -814,7 +888,7 @@
 
         <article class="pillar-card">
           <span class="pillar-num">III // THE BLIGHT</span>
-          <h3>A Empire Strained</h3>
+          <h3>An Empire Strained</h3>
           <p>Even an empire of steel and spice faces reckoning: a blight struck Aroma Sanans, forcing Ilythraxis to divert its resources toward fighting the contagion as old secrets and bound blades stir.</p>
         </article>
       </div>
@@ -849,7 +923,7 @@
         <span class="section-kicker">Pre-Game Lore // Twin Destinies</span>
         <h2>Bearers of Janus</h2>
         <div class="ornate-divider"><span></span></div>
-        <p>Select a character chronicle to read how each bearer came to be tied to the sword Janus.</p>
+        <p>Select a character chronicle to view their portrait and read how each bearer came to be tied to the sword Janus.</p>
       </div>
 
       <div class="lore-tabs-wrap">
@@ -883,21 +957,40 @@
           role="tabpanel"
           aria-labelledby="tab-day"
         >
-          <div class="lore-meta-bar">
-            <span>Born: 750 S.C. (Blood Moon)</span>
-            <span>Origins: Urbs Regum &amp; Arx Castle</span>
-            <span>Fate: Exiled to Talrune</span>
+          <div class="character-layout">
+            <aside class="portrait-card">
+              <div class="portrait-frame">
+                <img
+                  src="day-portrait.png"
+                  alt="Day Character Portrait — Blood Moon Exile"
+                  onerror="this.style.display='none'"
+                />
+                <div class="portrait-fallback">
+                  <strong>Day Portrait</strong>
+                  <span>Upload day-portrait.png</span>
+                </div>
+              </div>
+              <div class="portrait-label">Day Bearer // 750 S.C.</div>
+            </aside>
+
+            <div>
+              <div class="lore-meta-bar">
+                <span>Born: 750 S.C. (Blood Moon)</span>
+                <span>Origins: Urbs Regum &amp; Arx Castle</span>
+                <span>Fate: Exiled to Talrune</span>
+              </div>
+              <h3>The Minister's Child &amp; The Fallen Princess</h3>
+              <p>
+                Born in Ilythraxis in 750 S.C. on the night of the Blood Moon, you grew up in Urbs Regum as the child of a queen's handmaiden and one of the kingdom's ministers. Surrounded by plenty and playing alongside the children of ministers and maidens, you learned diplomacy from your father while largely ignoring your mother's lessons in the art of childbearing. At age ten, your father became chief minister and moved your family into Arx Castle.
+              </p>
+              <p>
+                Two years later, on a cold and windy night, you walked the princess back to her room while talking about the new birthday sword your father had given you—named Janus—and the new dress her father had gifted her. After saying goodnight to the princess and your parents, you went to sleep, only to wake to the queen's screams: the princess had been poisoned during the night with Condimentum Mortis.
+              </p>
+              <p>
+                Because you were the last person to see her alive—and as mounting evidence swayed the queen—you became the sole suspect and were convicted of murder. Sentenced to death, you were spared execution only after your father pleaded with the king for exile to Talrune instead. Before boarding the ship, your father revealed a secret: Janus was no ordinary sword, for long ago a warrior princess had bound her soul to it in pursuit of immortality.
+              </p>
+            </div>
           </div>
-          <h3>The Minister's Child &amp; The Fallen Princess</h3>
-          <p>
-            Born in Ilythraxis in 750 S.C. on the night of the Blood Moon, you grew up in Urbs Regum as the child of a queen's handmaiden and one of the kingdom's ministers. Surrounded by plenty and playing alongside the children of ministers and maidens, you learned diplomacy from your father while largely ignoring your mother's lessons in the art of childbearing. At age ten, your father became chief minister and moved your family into Arx Castle.
-          </p>
-          <p>
-            Two years later, on a cold and windy night, you walked the princess back to her room while talking about the new birthday sword your father had given you—named Janus—and the new dress her father had gifted her. After saying goodnight to the princess and your parents, you went to sleep, only to wake to the queen's screams: the princess had been poisoned during the night with Condimentum Mortis.
-          </p>
-          <p>
-            Because you were the last person to see her alive—and as mounting evidence swayed the queen—you became the sole suspect and were convicted of murder. Sentenced to death, you were spared execution only after your father pleaded with the king for exile to Talrune instead. Before boarding the ship, your father revealed a secret: Janus was no ordinary sword, for long ago a warrior princess had bound her soul to it in pursuit of immortality.
-          </p>
         </div>
 
         <!-- Night Character Lore -->
@@ -907,21 +1000,40 @@
           role="tabpanel"
           aria-labelledby="tab-night"
         >
-          <div class="lore-meta-bar">
-            <span>Born: 550 S.C. (Rising Sun)</span>
-            <span>Origins: Streets of Urbs Maritima</span>
-            <span>Fate: Bound to Janus Until Revenge</span>
+          <div class="character-layout">
+            <aside class="portrait-card">
+              <div class="portrait-frame">
+                <img
+                  src="night-portrait.png"
+                  alt="Night Character Portrait — Blade of the Rising Sun"
+                  onerror="this.style.display='none'"
+                />
+                <div class="portrait-fallback">
+                  <strong>Night Portrait</strong>
+                  <span>Upload night-portrait.png</span>
+                </div>
+              </div>
+              <div class="portrait-label">Night Bearer // 550 S.C.</div>
+            </aside>
+
+            <div>
+              <div class="lore-meta-bar">
+                <span>Born: 550 S.C. (Rising Sun)</span>
+                <span>Origins: Streets of Urbs Maritima</span>
+                <span>Fate: Bound to Janus Until Revenge</span>
+              </div>
+              <h3>The Orphan of Urbs Maritima &amp; The Malfunctioned Hex</h3>
+              <p>
+                Born in Ilythraxis in 550 S.C. on the morning of the rising sun, you were the child of a fallen kingdom's queen and a father who died in battle months before your birth. Raised in the rain-soaked streets of Urbs Maritima, you begged for food, sought shelter wherever you could, and learned to fight and steal through street brawls. At age ten, the king took your mother and executed her, leaving you an orphan.
+              </p>
+              <p>
+                When you turned seventeen and the king's search turned toward you, you refused to go down quietly—fighting off your pursuers and fleeing into the wilderness with Janus, a sword you had forged with your scarce money. For two years you survived by stealing from passing merchants and hiding from patrols, until your luck broke when you stole a traveler's spell book that taught you to summon storms and heal any wound.
+              </p>
+              <p>
+                The book's owner—a witch—tracked you down using a hidden hex on the tome, sending his apprentice with guards to capture and bind you. In a desperate bid for immortality, you cast a hex to bind your soul to Janus, but the spell malfunctioned: your soul became permanently bound to the blade until you take revenge on the king, with a final stipulation that you can only come out at night.
+              </p>
+            </div>
           </div>
-          <h3>The Orphan of Urbs Maritima &amp; The Malfunctioned Hex</h3>
-          <p>
-            Born in Ilythraxis in 550 S.C. on the morning of the rising sun, you were the child of a fallen kingdom's queen and a father who died in battle months before your birth. Raised in the rain-soaked streets of Urbs Maritima, you begged for food, sought shelter wherever you could, and learned to fight and steal through street brawls. At age ten, the king took your mother and executed her, leaving you an orphan.
-          </p>
-          <p>
-            When you turned seventeen and the king's search turned toward you, you refused to go down quietly—fighting off your pursuers and fleeing into the wilderness with Janus, a sword you had forged with your scarce money. For two years you survived by stealing from passing merchants and hiding from patrols, until your luck broke when you stole a traveler's spell book that taught you to summon storms and heal any wound.
-          </p>
-          <p>
-            The book's owner—a witch—tracked you down using a hidden hex on the tome, sending his apprentice with guards to capture and bind you. In a desperate bid for immortality, you cast a hex to bind your soul to Janus, but the spell malfunctioned: your soul became permanently bound to the blade until you take revenge on the king, with a final stipulation that you can only come out at night.
-          </p>
         </div>
       </div>
     </section>
